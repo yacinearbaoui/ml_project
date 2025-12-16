@@ -1,0 +1,14 @@
+artifact_uri: file:///home/yassi/yacine-arbaoui-4ds8-ml_project/mlruns/158836430385169717/c416271e4b8348e5ba7c509e8e5db76d/artifacts
+end_time: 1764688882902
+entry_point_name: ''
+experiment_id: '158836430385169717'
+lifecycle_stage: active
+run_id: c416271e4b8348e5ba7c509e8e5db76d
+run_name: colorful-mole-411
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1764688877293
+status: 3
+tags: []
+user_id: yassi

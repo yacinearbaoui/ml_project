@@ -1,0 +1,22 @@
+artifact_path: file:///home/yassi/yacine-arbaoui-4ds8-ml_project/mlruns/158836430385169717/models/m-28636d81053947009d3cbdf1ea47bb2b/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.3
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.7.2
+mlflow_version: 3.6.0
+model_id: m-28636d81053947009d3cbdf1ea47bb2b
+model_size_bytes: 259187
+model_uuid: m-28636d81053947009d3cbdf1ea47bb2b
+prompts: null
+run_id: 22659fa766c74e33abd01a001de4d5e1
+utc_time_created: '2025-12-02 15:00:41.135098'

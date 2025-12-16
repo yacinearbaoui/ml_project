@@ -1,65 +1,47 @@
 import warnings
+import mlflow
 
 warnings.filterwarnings("ignore")
 
-# Importer toutes les fonctions et variables globales depuis model_pipeline.py
-from model_pipeline import (
-    prepare_data,
-    train_model,
-    evaluate_model,
-    predict,
-    save_model,
-    load_model,
-)
-
+# Importer la fonction retrain avec MLflow
+from model_pipeline import retrain, create_submission
 
 def main():
-    """Pipeline complet pour la prédiction de prêts."""
+    """Pipeline complet pour la prédiction de prêts avec MLflow."""
 
     # Chemins des fichiers de données
     train_path = "data/train.csv"
     test_path = "data/test.csv"
+    model_path = "gradient_boosting_loan_model.pkl"
 
-    print("=== Pipeline de Prédiction de Prêts - Modèle Gradient Boosting ===\n")
+    print("=== Pipeline de Prédiction de Prêts - Modèle Gradient Boosting + MLflow ===\n")
 
-    # Étape 1: Préparation des données
-    print("1. Préparation des données...")
-    data = prepare_data(train_path, test_path)
-    print(f"Shape X_train: {data['X_train'].shape}")
-    print(f"Shape X_test: {data['X_test'].shape}")
-    print(f"Shape X_final_test: {data['X_final_test'].shape}")
-    print(f"Features utilisées: {list(data['X_train'].columns)}\n")
+    # Étape 1: Entraînement et logging avec MLflow
+    print("1. Entraînement du modèle avec MLflow...")
+    results = retrain(
+        train_path,
+        test_path,
+        out_path=model_path,
+        n_estimators=200,
+        learning_rate=0.1,
+        max_depth=3
+    )
+    print(f"Accuracy obtenue: {results['metrics']['accuracy']:.4f}\n")
 
-    # Étape 2: Entraînement du modèle
-    print("2. Entraînement du modèle Gradient Boosting...")
-    model = train_model(data["X_train"], data["y_train"])
-    print()
+    # Étape 2: Prédictions finales
+    print("2. Création des prédictions sur les données de test finales...")
+    final_predictions = results['metrics']['predictions']
+    # Si vous voulez créer un CSV de soumission
+    # Remplacer data["test_ids"] par None si vous ne l'avez pas
+    # create_submission(final_predictions, test_ids, "submission.csv")
 
-    # Étape 3: Évaluation du modèle
-    print("3. Évaluation du modèle...")
-    evaluate_model(model, data["X_test"], data["y_test"])
-    print()
-
-    # Étape 4: Prédictions sur les données de test finales
-    print("4. Prédictions sur les données de test...")
-    final_predictions = predict(model, data["X_final_test"])
     print(f"Nombre de prédictions: {len(final_predictions)}")
     print(f"Prêts approuvés: {sum(final_predictions == 1)}")
     print(f"Prêts refusés: {sum(final_predictions == 0)}\n")
 
-    # Étape 5: Sauvegarde du modèle
-    print("5. Sauvegarde du modèle...")
-    save_model(model, "gradient_boosting_loan_model.pkl")
-    print()
-
-    # Étape 6: Chargement du modèle et vérification
-    print("6. Test de chargement du modèle...")
-    loaded_model = load_model("gradient_boosting_loan_model.pkl")
-    test_predictions = predict(loaded_model, data["X_test"].head())
-    print(f"Prédictions de test avec modèle chargé: {test_predictions}\n")
-
     print("=== Pipeline terminé avec succès ===")
-
+    print("Ouvrir MLflow UI pour visualiser les runs:")
+    print("Command: mlflow ui -> http://127.0.0.1:5000")
 
 if __name__ == "__main__":
     main()

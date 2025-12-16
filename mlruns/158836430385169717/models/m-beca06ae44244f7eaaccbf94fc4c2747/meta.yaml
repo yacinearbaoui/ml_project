@@ -1,0 +1,10 @@
+artifact_location: file:///home/yassi/yacine-arbaoui-4ds8-ml_project/mlruns/158836430385169717/models/m-beca06ae44244f7eaaccbf94fc4c2747/artifacts
+creation_timestamp: 1764688877729
+experiment_id: '158836430385169717'
+last_updated_timestamp: 1764688882894
+model_id: m-beca06ae44244f7eaaccbf94fc4c2747
+model_type: null
+name: gradient_boosting_model
+source_run_id: c416271e4b8348e5ba7c509e8e5db76d
+status: 2
+status_message: null

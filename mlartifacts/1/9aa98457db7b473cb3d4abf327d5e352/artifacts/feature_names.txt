@@ -1,0 +1,12 @@
+Dependents
+ApplicantIncome
+CoapplicantIncome
+LoanAmount
+Credit_History
+Male
+Married_Yes
+Education_Graduate
+Self_Employed_Yes
+Property_Area_Rural
+Property_Area_Semiurban
+Property_Area_Urban

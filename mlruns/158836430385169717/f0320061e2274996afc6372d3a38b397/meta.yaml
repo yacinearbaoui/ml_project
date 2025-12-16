@@ -1,0 +1,14 @@
+artifact_uri: file:///home/yassi/yacine-arbaoui-4ds8-ml_project/mlruns/158836430385169717/f0320061e2274996afc6372d3a38b397/artifacts
+end_time: 1765034850136
+entry_point_name: ''
+experiment_id: '158836430385169717'
+lifecycle_stage: active
+run_id: f0320061e2274996afc6372d3a38b397
+run_name: burly-snail-86
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765034846170
+status: 3
+tags: []
+user_id: yassi

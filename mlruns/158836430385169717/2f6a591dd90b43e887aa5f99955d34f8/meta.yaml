@@ -1,0 +1,14 @@
+artifact_uri: file:///home/yassi/yacine-arbaoui-4ds8-ml_project/mlruns/158836430385169717/2f6a591dd90b43e887aa5f99955d34f8/artifacts
+end_time: 1764687638133
+entry_point_name: ''
+experiment_id: '158836430385169717'
+lifecycle_stage: active
+run_id: 2f6a591dd90b43e887aa5f99955d34f8
+run_name: fortunate-gnat-942
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1764687632584
+status: 3
+tags: []
+user_id: yassi

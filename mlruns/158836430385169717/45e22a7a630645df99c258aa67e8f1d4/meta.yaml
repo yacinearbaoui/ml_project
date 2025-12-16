@@ -1,0 +1,14 @@
+artifact_uri: file:///home/yassi/yacine-arbaoui-4ds8-ml_project/mlruns/158836430385169717/45e22a7a630645df99c258aa67e8f1d4/artifacts
+end_time: 1765034889971
+entry_point_name: ''
+experiment_id: '158836430385169717'
+lifecycle_stage: active
+run_id: 45e22a7a630645df99c258aa67e8f1d4
+run_name: aged-cat-474
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1765034886466
+status: 3
+tags: []
+user_id: yassi

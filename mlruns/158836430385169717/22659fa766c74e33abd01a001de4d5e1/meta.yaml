@@ -1,0 +1,14 @@
+artifact_uri: file:///home/yassi/yacine-arbaoui-4ds8-ml_project/mlruns/158836430385169717/22659fa766c74e33abd01a001de4d5e1/artifacts
+end_time: 1764687643702
+entry_point_name: ''
+experiment_id: '158836430385169717'
+lifecycle_stage: active
+run_id: 22659fa766c74e33abd01a001de4d5e1
+run_name: silent-pig-226
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1764687640847
+status: 3
+tags: []
+user_id: yassi

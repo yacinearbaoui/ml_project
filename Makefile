@@ -8,6 +8,9 @@ PIP = pip
 VENV = venv
 REQ_FILE = requirements.txt
 MAIN = main.py
+IMAGE_NAME=yacinearbaoui/yacine_arbaoui_4ds8_mlops
+TAG=latest
+CONTAINER_NAME=mlops_container
 
 # --------------------------
 # 1. Installation
@@ -63,3 +66,35 @@ clean:
 	rm -f *.csv
 
 .PHONY: install train predict all lint format typecheck clean
+security:
+	bandit -r . -ll
+deploy:
+	$(PYTHON) -m uvicorn app:app --reload --host 0.0.0.0 --port 8000
+
+mlflow-ui:
+	@echo "Démarrage de MLflow UI sur 0.0.0.0:5000 ..."
+	mlflow ui --host 0.0.0.0 --port 5000 &
+
+mlflow-server:
+	@echo "Démarrage du serveur MLflow sur 0.0.0.0:5001 ..."
+	mlflow server --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlruns --host 0.0.0.0 --port 5001 &
+
+# --------------------------
+# 5. docker
+# --------------------------
+# Build de l’image Docker
+build:
+	docker build -t $(IMAGE_NAME):$(TAG) .
+
+# Push de l’image vers Docker Hub
+push:
+	docker push $(IMAGE_NAME):$(TAG)
+
+# Lancer le conteneur
+run:
+	docker run -d --name $(CONTAINER_NAME) -p 8000:8000 $(IMAGE_NAME):$(TAG)
+
+# Arrêter et supprimer le conteneur
+stop:
+	docker stop $(CONTAINER_NAME) || true
+	docker rm $(CONTAINER_NAME) || true
